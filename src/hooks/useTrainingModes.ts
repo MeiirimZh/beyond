@@ -1,0 +1,38 @@
+import { useState, useCallback } from "react";
+
+import { useSQLiteContext } from "expo-sqlite";
+
+import { TrainingMode } from "../../types";
+
+import { useFocusEffect } from "@react-navigation/native";
+
+const useTrainingModes = () => {
+    const [ trainingModes, setTrainingModes ] = useState<TrainingMode[]>([]);
+    const [ loading, setLoading ] = useState<boolean>(true);
+    const db = useSQLiteContext();
+
+    const loadTrainingModes = async () => {
+        setLoading(true);
+
+        try {
+            const results = await db.getAllAsync<TrainingMode>("SELECT * FROM training_modes ORDER BY id;");
+            setTrainingModes(results);
+        }
+        catch (error) {
+            console.log("Database error: ", error);
+        }
+        finally {
+            setLoading(false);
+        }
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            loadTrainingModes();
+        }, [])
+    );
+
+    return { trainingModes, setTrainingModes, loadTrainingModes, loading };
+};
+
+export default useTrainingModes;
