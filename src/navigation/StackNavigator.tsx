@@ -6,11 +6,16 @@ import Settings from "../screens/Settings";
 import Progress from "../screens/Progress";
 import Mode from "../screens/Mode";
 
+import { theme } from "../theme";
+
 const Stack = createStackNavigator<StackNavigatorParamList>();
 
 export default function StackNavigator() {
     return (
         <Stack.Navigator screenOptions={{
+            headerTitleStyle: {
+                color: theme.colors.text
+            },
             headerStyle: {
                 height: 100
             }

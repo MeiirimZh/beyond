@@ -3,24 +3,20 @@ import { useLayoutEffect } from "react";
 import { StackScreenProps } from "@react-navigation/stack";
 import { StackNavigatorParamList } from "../navigation/types";
 
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, StyleSheet } from "react-native";
+import IconButton from "../../components/buttons/IconButton";
 
 import { theme } from "../theme";
 
-type props = StackScreenProps<StackNavigatorParamList, "Home">;
+type Props = StackScreenProps<StackNavigatorParamList, "Home">;
 
-export default function Home({ navigation, route }: props) {
+export default function Home({ navigation, route }: Props) {
     useLayoutEffect(() => {
         navigation.setOptions({
             headerRight: () => (
                 <View style={ styles.navMenu }> 
-                    <TouchableOpacity style={ styles.headerButton }>
-                        <Ionicons name="settings" size={ 24 } />
-                    </TouchableOpacity>
-                    <TouchableOpacity style={ styles.headerButton }>
-                        <Ionicons name="bar-chart" size={ 24 } />
-                    </TouchableOpacity>
+                    <IconButton icon="settings" onPress={ () => {} } />
+                    <IconButton icon="bar-chart" onPress={ () => {} } />
                 </View>
             )
         });
@@ -37,11 +33,5 @@ const styles = StyleSheet.create({
     navMenu: {
         flexDirection: 'row-reverse',
         paddingRight: theme.spacing.lg
-    },
-    headerButton: {
-        justifyContent: 'center',
-        alignItems: 'center',
-        width: 50,
-        height: 50
     }
 });
