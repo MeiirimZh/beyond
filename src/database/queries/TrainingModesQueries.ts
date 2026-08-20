@@ -1,6 +1,6 @@
 export const CREATE_TABLE = `
     CREATE TABLE IF NOT EXISTS training_modes (
-        id INT PRIMARY KEY AUTOINCREMENT,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT,
         display_text TEXT
     );

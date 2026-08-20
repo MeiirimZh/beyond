@@ -19,7 +19,7 @@ const useTrainingModes = () => {
             setTrainingModes(results);
         }
         catch (error) {
-            console.log("Database error: ", error);
+            console.log("Failed to load table - training modes:  ", error);
         }
         finally {
             setLoading(false);

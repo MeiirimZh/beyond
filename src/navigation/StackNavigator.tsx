@@ -19,7 +19,11 @@ export default function StackNavigator() {
     const [ ready, setReady ] = useState<boolean>(false);
 
     if (!ready) {
-        <DatabaseInitializer onReady={() => setReady(true)} />
+        return (
+            <DatabaseInitializer onReady={() => {
+                setReady(true);
+            }} />
+        )
     }
 
     return (

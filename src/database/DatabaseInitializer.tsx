@@ -20,6 +20,7 @@ export default function DatabaseInitializer({ onReady }: Props) {
             <SQLiteProvider 
             databaseName="local.db"
             onInit={async (db) => {
+                await db.execAsync(TrainingModesQueries.DROP_TABLE);
                 await db.execAsync(TrainingModesQueries.CREATE_TABLE);
 
                 await db.runAsync(TrainingModesQueries.INSERT, ["Сложение", "x + y = z"]);
