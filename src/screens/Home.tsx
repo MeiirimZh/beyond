@@ -31,16 +31,23 @@ export default function Home({ navigation, route }: Props) {
                 data={ trainingModes }
                 renderItem={({ item }) => (
                     <View style={{ padding: theme.spacing.sm }}>
-                        <TouchableOpacity style={ styles.trainingMode }>
+                        <View style={ styles.trainingMode }>
                             <Text style={{ fontSize: 18 }}>{ item.name }</Text>
                             <View style={ styles.displayText }>
                                 <Text>{ item.display_text }</Text>
                             </View>
                             <Text>Пройдено N раз</Text>
-                            <View>
-                                <IconButton icon="infinite" onPress={() => {}} />
+                            <View style={ styles.trainingButtons }>
+                                <IconButton 
+                                    icon="infinite"
+                                    bgColor={ theme.colors.bgDark }
+                                    color={ theme.colors.bgLight } 
+                                    onPress={() => {}} />
+                                <TouchableOpacity style={ styles.enterButton }>
+                                    <Text style={{ color: theme.colors.bgLight }}>Перейти</Text>
+                                </TouchableOpacity>
                             </View>
-                        </TouchableOpacity>
+                        </View>
                     </View>
                 )}
                 ItemSeparatorComponent={() => (
@@ -62,6 +69,7 @@ const styles = StyleSheet.create({
 
     trainingMode: {
         alignItems: 'center',
+        gap: theme.spacing.sm,
 
         borderRadius: 10,
         backgroundColor: theme.colors.bgLight,
@@ -81,5 +89,23 @@ const styles = StyleSheet.create({
         borderColor: theme.colors.bgDark,
         borderStyle: 'solid',
         borderRadius: 10
+    },
+    enterButton: {
+        flex: 3,
+        justifyContent: 'center',
+        alignItems: 'center',
+
+        borderRadius: 10,
+
+        backgroundColor: theme.colors.primary,
+
+        padding: theme.spacing.md
+    },
+    trainingButtons: {
+        width: 300,
+
+        flexDirection: 'row',
+        gap: theme.spacing.md, 
+        alignItems: 'center'
     }
 });
