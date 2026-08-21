@@ -11,6 +11,14 @@ import { theme } from "../theme";
 
 type Props = StackScreenProps<StackNavigatorParamList, "Home">;
 
+const modeRoutes = {
+    1: "AdditionMode",
+    2: "SubtractionMode",
+    3: "MultiplicationMode",
+    4: "DivisionMode",
+    5: "PowerMode"
+} as const;
+
 export default function Home({ navigation, route }: Props) {
     const { trainingModes, loadTrainingModes } = useTrainingModes();
 
@@ -43,7 +51,7 @@ export default function Home({ navigation, route }: Props) {
                                     bgColor={ theme.colors.bgDark }
                                     color={ theme.colors.bgLight } 
                                     onPress={() => {}} />
-                                <TouchableOpacity style={ styles.enterButton }>
+                                <TouchableOpacity style={ styles.enterButton } onPress={() => navigation.navigate(modeRoutes[item.id as keyof typeof modeRoutes])}>
                                     <Text style={{ color: theme.colors.bgLight }}>Перейти</Text>
                                 </TouchableOpacity>
                             </View>
@@ -52,7 +60,8 @@ export default function Home({ navigation, route }: Props) {
                 )}
                 ItemSeparatorComponent={() => (
                     <View style={{ height: theme.spacing.md }} />
-                )} />
+                )}
+                showsVerticalScrollIndicator={ false } />
         </View>
     )
 }

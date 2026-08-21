@@ -1,9 +1,9 @@
 import { View, Text, StyleSheet } from "react-native";
 
-export default function Mode() {
+export default function AdditionMode() {
     return (
         <View>
-            <Text>Mode</Text>
+            <Text>Сложение</Text>
         </View>
     )
 }

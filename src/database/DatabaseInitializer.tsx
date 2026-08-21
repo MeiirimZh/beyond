@@ -25,6 +25,9 @@ export default function DatabaseInitializer({ onReady }: Props) {
 
                 await db.runAsync(TrainingModesQueries.INSERT, ["Сложение", "x + y = z"]);
                 await db.runAsync(TrainingModesQueries.INSERT, ["Вычитание", "x - y = z"]);
+                await db.runAsync(TrainingModesQueries.INSERT, ["Умножение", "x * y = z"]);
+                await db.runAsync(TrainingModesQueries.INSERT, ["Деление", "x / y = z"]);
+                await db.runAsync(TrainingModesQueries.INSERT, ["Возведение в степень", "xʸ = z"]);
 
                 onReady();
             }}>
