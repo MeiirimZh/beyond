@@ -43,13 +43,13 @@ export default function StackNavigator() {
                 }
             }}>
                 <Stack.Screen name="Home" component={ Home } options={{ title: 'Beyond' }} />
-                <Stack.Screen name="Settings" component={ Settings } />
-                <Stack.Screen name="Progress" component={ Progress } />
-                <Stack.Screen name="AdditionMode" component={ AdditionMode } />
-                <Stack.Screen name="SubtractionMode" component={ SubtractionMode } />
-                <Stack.Screen name="MultiplicationMode" component={ MultiplicationMode } />
-                <Stack.Screen name="DivisionMode" component={ DivisionMode } />
-                <Stack.Screen name="PowerMode" component={ PowerMode } />
+                <Stack.Screen name="Settings" component={ Settings } options={{ title: 'Настройки' }} />
+                <Stack.Screen name="Progress" component={ Progress } options={{ title: 'Прогресс' }} />
+                <Stack.Screen name="AdditionMode" component={ AdditionMode } options={{ title: 'Сложение' }} />
+                <Stack.Screen name="SubtractionMode" component={ SubtractionMode } options={{ title: 'Вычитание' }} />
+                <Stack.Screen name="MultiplicationMode" component={ MultiplicationMode } options={{ title: 'Умножение' }} />
+                <Stack.Screen name="DivisionMode" component={ DivisionMode } options={{ title: 'Деление' }} />
+                <Stack.Screen name="PowerMode" component={ PowerMode } options={{ title: 'Возведение в степень' }} />
             </Stack.Navigator>
         </SQLiteProvider>
     )
