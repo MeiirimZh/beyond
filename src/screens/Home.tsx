@@ -40,7 +40,7 @@ export default function Home({ navigation, route }: Props) {
                 renderItem={({ item }) => (
                     <View style={{ padding: theme.spacing.sm }}>
                         <View style={ styles.trainingMode }>
-                            <Text style={{ fontSize: 18 }}>{ item.name }</Text>
+                            <Text style={{ fontSize: 18, fontWeight: 'bold' }}>{ item.name }</Text>
                             <View style={ styles.displayText }>
                                 <Text>{ item.display_text }</Text>
                             </View>
