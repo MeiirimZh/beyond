@@ -40,8 +40,8 @@ const styles = StyleSheet.create({
         height: 40,
     },
     task: {
-        width: 20, 
-        height: 20,
-        borderRadius: 10,
+        width: 24, 
+        height: 24,
+        borderRadius: 12,
     }
 });

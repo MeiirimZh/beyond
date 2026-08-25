@@ -13,16 +13,16 @@ const templates = [
         maxNumber: 10
     },
     {
-        name: "Опорное число: от 10 до 20",
+        name: "Опорное число: от 11 до 19",
         tasksCount: 10,
-        minNumber: 10,
-        maxNumber: 20
+        minNumber: 11,
+        maxNumber: 19
     },
     {
-        name: "Опорное число: от 90 до 100",
+        name: "Опорное число: от 91 до 99",
         tasksCount: 10,
-        minNumber: 90,
-        maxNumber: 100
+        minNumber: 91,
+        maxNumber: 99
     }
 ];
 

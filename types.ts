@@ -12,3 +12,5 @@ export type TrainingTemplate = {
     minNumber: number,
     maxNumber: number
 };
+
+export type AnswerMethod = "Choice" | "Input";
