@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 
 import { StackScreenProps } from "@react-navigation/stack";
 import { StackNavigatorParamList } from "../navigation/types";
@@ -6,6 +6,7 @@ import { StackNavigatorParamList } from "../navigation/types";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import TrainingProgressMenu from "../../components/menus/TrainingProgressMenu";
 import SimpleExpression from "../../components/expressions/SimpleExpression";
+import Stopwatch from "../../components/time/Stopwatch";
 
 import { TrainingMode, AnswerMethod } from "../../types";
 
@@ -55,6 +56,10 @@ export default function Training({ navigation, route }: Props) {
     const [ expression, setExpression ] = useState<string>("");
     const [ answer, setAnswer ] = useState<number>(0);
 
+    const [ isRunning, setIsRunning ] = useState<boolean>(true);
+    const [ elapsedTime, setElapsedTime ] = useState<number>(0);
+    const intervalIdRef = useRef(0);
+
     useLayoutEffect(() => {
         navigation.setOptions({
             title: template.name
@@ -67,17 +72,30 @@ export default function Training({ navigation, route }: Props) {
     }, []);
 
     useEffect(() => {
+        if (isRunning) {
+            intervalIdRef.current = setInterval(() => {
+                setElapsedTime(prev => prev + 1)
+            }, 1000);
+        }
+
+        return () => {
+            clearInterval(intervalIdRef.current);
+        }
+    }, [isRunning]);
+
+    useEffect(() => {
         if (parseInt(userInput) == answer) {
             setCompleted(prev => prev + 1);
             setUserInput("");
+            setElapsedTime(0);
 
             const task = generateTask(mode, template.minNumber, template.maxNumber);
-
             setExpression(task[0]);
             setAnswer(task[1]);
         }
 
         if (completed == template.tasksCount) {
+            setIsRunning(false);
             navigation.navigate("Home");
         }
     }, [userInput]);
@@ -101,6 +119,8 @@ export default function Training({ navigation, route }: Props) {
             <View style={ styles.expressionContainer }>
                 <SimpleExpression expression={ expression } />
             </View>
+
+            <Stopwatch elapsedTime={ elapsedTime } />
 
             <View style={ styles.answerContainer }>
                 <View style={{ 
@@ -169,6 +189,7 @@ export default function Training({ navigation, route }: Props) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        alignItems: 'center',
         gap: theme.spacing.lg,
         padding: theme.spacing.md
     },
@@ -176,6 +197,7 @@ const styles = StyleSheet.create({
     expressionContainer: {
         justifyContent: 'center',
         alignItems: 'center',
+        width: 300,
         height: 150,
         borderRadius: 10,
         elevation: 5,
