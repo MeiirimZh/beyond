@@ -1,5 +1,8 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 
+import { SQLiteDatabase, useSQLiteContext } from "expo-sqlite";
+import * as ProblemsQueries from "../database/queries/ProblemsQueries";
+
 import { StackScreenProps } from "@react-navigation/stack";
 import { StackNavigatorParamList } from "../navigation/types";
 
@@ -16,27 +19,27 @@ import { RandomRange } from "../utils/random";
 
 type Props = StackScreenProps<StackNavigatorParamList, "Training">;
 
-const generateTask = (mode: TrainingMode, minNum: number, maxNum: number) => {
+const generateProblem = (minNum: number, maxNum: number, mode?: TrainingMode, ) => {
     let operation;
 
-    switch (mode) {
-        case "Addition":
+    switch (mode?.name) {
+        case "Сложение":
             operation = "+";
             break;
-        case "Subtaction":
+        case "Вычитание":
             operation = "-";
             break;
-        case "Multiplication":
+        case "Умножение":
             operation = "*";
             break;
-        case "Division":
+        case "Деление":
             operation = "/";
             break;
         default:
             break;
     }
 
-    if (mode == "Addition" || mode == "Subtaction" || mode == "Multiplication" || mode == "Division") {
+    if (["Сложение", "Вычитание", "Умножение", "Деление", undefined].includes(mode?.name)) {
         const expression = `${RandomRange(minNum, maxNum)} ${operation} ${RandomRange(minNum, maxNum)}`;
 
         return [expression, eval(expression)];
@@ -48,6 +51,8 @@ const generateTask = (mode: TrainingMode, minNum: number, maxNum: number) => {
 export default function Training({ navigation, route }: Props) {
     const mode = route.params.mode;
     const template = route.params.template;
+
+    const db = useSQLiteContext();
 
     const [ answerMethod, setAnswerMethod ] = useState<AnswerMethod>("Input");
     const [ userInput, setUserInput ] = useState<string>("");
@@ -65,7 +70,7 @@ export default function Training({ navigation, route }: Props) {
             title: template.name
         });
 
-        const task = generateTask(mode, template.minNumber, template.maxNumber);
+        const task = generateProblem(template.minNumber, template.maxNumber, mode);
 
         setExpression(task[0]);
         setAnswer(task[1]);
@@ -85,18 +90,19 @@ export default function Training({ navigation, route }: Props) {
 
     useEffect(() => {
         if (parseInt(userInput) == answer) {
+            addProblemDB();
             setCompleted(prev => prev + 1);
             setUserInput("");
             setElapsedTime(0);
 
-            const task = generateTask(mode, template.minNumber, template.maxNumber);
+            const task = generateProblem(template.minNumber, template.maxNumber, mode);
             setExpression(task[0]);
             setAnswer(task[1]);
         }
 
         if (completed == template.tasksCount) {
             setIsRunning(false);
-            navigation.navigate("Home");
+            navigation.navigate("TrainingResults");
         }
     }, [userInput]);
 
@@ -110,6 +116,11 @@ export default function Training({ navigation, route }: Props) {
         else {
             setUserInput(prev => prev + s);
         }
+    };
+
+    const addProblemDB = async () => {
+        await db.runAsync(ProblemsQueries.INSERT, 
+            [expression, mode?.id ?? 1, true, elapsedTime, "2026-07-28"]);
     };
 
     return (

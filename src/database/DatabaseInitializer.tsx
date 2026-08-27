@@ -1,5 +1,6 @@
 import { SQLiteProvider } from "expo-sqlite";
 import * as TrainingModesQueries from "./queries/TrainingModesQueries";
+import * as ProblemsQueries from "./queries/ProblemsQueries";
 
 import { View, ActivityIndicator, Text, StyleSheet } from "react-native";
 
@@ -28,6 +29,8 @@ export default function DatabaseInitializer({ onReady }: Props) {
                 await db.runAsync(TrainingModesQueries.INSERT, ["Умножение", "x * y = z"]);
                 await db.runAsync(TrainingModesQueries.INSERT, ["Деление", "x / y = z"]);
                 await db.runAsync(TrainingModesQueries.INSERT, ["Возведение в степень", "xʸ = z"]);
+
+                await db.execAsync(ProblemsQueries.CREATE_TABLE);
 
                 onReady();
             }}>

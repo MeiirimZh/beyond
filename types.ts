@@ -1,10 +1,8 @@
-export type TrainingModeDB = {
+export type TrainingMode = {
     id: number,
     name: string,
     display_text: string
 };
-
-export type TrainingMode = "Addition" | "Subtaction" | "Multiplication" | "Division" | "Power";
 
 export type TrainingTemplate = {
     name: string,
@@ -14,3 +12,12 @@ export type TrainingTemplate = {
 };
 
 export type AnswerMethod = "Choice" | "Input";
+
+export type Problem = {
+    id: number,
+    expression: string,
+    mode_id: number,
+    is_solved: boolean,
+    seconds_taken: number,
+    date: Date
+};

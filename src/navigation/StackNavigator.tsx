@@ -15,6 +15,7 @@ import MultiplicationMode from "../screens/Modes/MultiplicationMode";
 import DivisionMode from "../screens/Modes/DivisionMode";
 import PowerMode from "../screens/Modes/PowerMode";
 import Training from "../screens/Training";
+import TrainingResults from "../screens/TrainingResults";
 
 import { theme } from "../theme";
 
@@ -52,6 +53,7 @@ export default function StackNavigator() {
                 <Stack.Screen name="DivisionMode" component={ DivisionMode } options={{ title: 'Деление' }} />
                 <Stack.Screen name="PowerMode" component={ PowerMode } options={{ title: 'Возведение в степень' }} />
                 <Stack.Screen name="Training" component={ Training } />
+                <Stack.Screen name="TrainingResults" component={ TrainingResults } />
             </Stack.Navigator>
         </SQLiteProvider>
     )

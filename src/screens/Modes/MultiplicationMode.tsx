@@ -1,3 +1,5 @@
+import useTrainingModes from "../../hooks/useTrainingModes";
+
 import { StackScreenProps } from "@react-navigation/stack";
 import { StackNavigatorParamList } from "../../navigation/types";
 
@@ -29,6 +31,10 @@ const templates = [
 type Props = StackScreenProps<StackNavigatorParamList, "MultiplicationMode">;
 
 export default function MultiplicationMode({ navigation, route }: Props) {
+    const { trainingModes } = useTrainingModes();
+
+    const appropriateMode = trainingModes.find(mode => mode.name == "Умножение");
+
     return (
         <View style={ styles.container }>
             <FlatList
@@ -37,7 +43,7 @@ export default function MultiplicationMode({ navigation, route }: Props) {
                 <View style={{ padding: theme.spacing.sm }}>
                     <TouchableOpacity 
                         style={ styles.templateButton }
-                        onPress={() => navigation.navigate("Training", { mode: "Multiplication", template: item })} >
+                        onPress={() => navigation.navigate("Training", { mode: appropriateMode, template: item })} >
                         <Text style={{ fontWeight: 'bold' }}>{ item.name }</Text>
                         <Text>Кол-во задач: { item.tasksCount }</Text>
                         <Text>Мин. число: { item.minNumber }</Text>

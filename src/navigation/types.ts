@@ -8,9 +8,10 @@ export type StackNavigatorParamList = {
     DivisionMode: undefined,
     PowerMode: undefined,
     Training: {
-        mode: TrainingMode,
+        mode: TrainingMode | undefined,
         template: TrainingTemplate
     },
+    TrainingResults: undefined,
     Progress: undefined,
     Settings: undefined
 };
